@@ -110,7 +110,7 @@ class EisJsonHttpParserSpec extends TestBaseSpec with EISResponsesFixture with L
 
           val result = TestParser.modelFromJsonHttpReads[EISSubmissionSuccessResponse].read("POST", "/eis/foo/bar", response)
 
-          result shouldBe Left(EISJsonParsingError(List(JsonValidationError(List("Unrecognized token 'foo': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')\n at [Source: (String)\"foo bar\"; line: 1, column: 4]")))))
+          result shouldBe Left(EISJsonParsingError(List(JsonValidationError(List("Unrecognized token 'foo': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]")))))
 
         }
 
